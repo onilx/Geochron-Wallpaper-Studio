@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Geochron Wallpaper Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">A world clock for your desktop</p>
+        <h1>Geochron Wallpaper Studio</h1>
+        <p>Make a pseudo-live background: one wallpaper per minute, ready for your desktop slideshow.</p>
+      </header>
+      <section class="studio" aria-label="Wallpaper studio">
+        <form id="settings">
+          <fieldset id="controls">
+            <legend>Build your timeline</legend>
+            <label for="start">Start time (your local time)</label>
+            <input id="start" name="start" type="datetime-local" step="60" required />
+            <label for="hours">Number of hours</label>
+            <input id="hours" name="hours" type="number" min="1" max="24" step="1" value="1" required />
+            <label for="resolution">Wallpaper size</label>
+            <select id="resolution" name="resolution">
+              <option value="1920x1080">1920 × 1080 — Full HD</option>
+              <option value="2560x1440">2560 × 1440 — QHD</option>
+              <option value="3840x2160">3840 × 2160 — 4K</option>
+            </select>
+            <p id="summary"></p>
+            <button type="submit">Generate &amp; download ZIP</button>
+          </fieldset>
+          <button id="cancel" type="button" hidden>Cancel generation</button>
+          <progress id="progress" value="0" max="100" hidden aria-label="Generation progress"></progress>
+          <p id="status" role="status" aria-live="polite"></p>
+        </form>
+        <figure>
+          <canvas id="preview" width="1920" height="1080" role="img" aria-label="World-clock wallpaper preview with daylight and night regions"></canvas>
+          <figcaption>Preview at your selected start time. Each exported image advances the clocks and daylight by one minute.</figcaption>
+        </figure>
+      </section>
+      <section class="instructions">
+        <h2>Make your desktop feel live</h2>
+        <ol>
+          <li>Choose when your slideshow will start and how many hours it should run, then download the ZIP.</li>
+          <li>Extract the ZIP into its own folder. Select that folder in your desktop’s wallpaper slideshow settings.</li>
+          <li>Set the interval to <strong>1 minute</strong>, keep the images in filename order, and turn <strong>shuffle off</strong>.</li>
+          <li>Start with the first image at the chosen time. Started late? Right-click the desktop and choose <strong>Next desktop background</strong> (or your system’s equivalent) until the image matches the current time.</li>
+        </ol>
+        <p>This is a pre-generated slideshow, not a live clock. It will repeat after the last image; generate a new set for the next period. Slideshow support and timing depend on your operating system.</p>
+        <p>Everything is generated on your device. Long timelines, especially at 4K, can take a while and use substantial memory.</p>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
